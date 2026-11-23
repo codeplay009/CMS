@@ -6,7 +6,7 @@ const REFRESH_TOKEN_KEY = 'cms_refresh_token';
 
 // Production backend URL (Render deployment).
 // For local development, this can be overridden at runtime from the Settings screen.
-export const DEFAULT_API_URL = 'http://192.168.1.64:5000'; // TODO: replace with Render URL after deploy
+export const DEFAULT_API_URL = 'https://cms-backend-512f.onrender.com';
 
 let currentApiUrl = DEFAULT_API_URL;
 
