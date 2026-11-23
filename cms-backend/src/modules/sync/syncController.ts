@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { getCollection } from '../../database/mongo';
-import { isTodayBusinessDate, getBusinessDate } from '../../../../shared/utils';
+import { isTodayBusinessDate, getBusinessDate } from '../../shared/utils';
 import { recordAuditLog } from '../audit/auditService';
 
 export async function pushSync(req: Request, res: Response): Promise<void> {

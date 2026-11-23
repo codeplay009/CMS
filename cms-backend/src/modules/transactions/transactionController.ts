@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { z } from 'zod';
 import { getCollection, getDatabase } from '../../database/mongo';
 import { recordAuditLog } from '../audit/auditService';
-import { getBusinessDate, isTodayBusinessDate } from '../../../../shared/utils';
+import { getBusinessDate, isTodayBusinessDate } from '../../shared/utils';
 
 const depositSchema = z.object({
   id: z.string().uuid().optional(),

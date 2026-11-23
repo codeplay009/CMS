@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { getCollection } from '../../database/mongo';
-import { getBusinessDate } from '../../../../shared/utils';
+import { getBusinessDate } from '../../shared/utils';
 
 export async function getDailyDashboard(req: Request, res: Response): Promise<void> {
   const user = req.user!;

@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { z } from 'zod';
 import { getCollection } from '../../database/mongo';
 import { recordAuditLog } from '../audit/auditService';
-import { getBusinessDate } from '../../../../shared/utils';
+import { getBusinessDate } from '../../shared/utils';
 
 const createInterestSchema = z.object({
   memberId: z.string().min(1),
