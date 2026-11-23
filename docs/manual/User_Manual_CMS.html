@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Collection Diary - Simple User Manual (Agent & Admin)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 14mm 16mm 14mm;
+      @bottom-right {
+        content: counter(page);
+      }
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: #1E293B;
+      line-height: 1.55;
+      font-size: 13.5px;
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+    }
+    .cover {
+      page-break-after: always;
+      padding-top: 60px;
+      text-align: center;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: #EFF6FF;
+      color: #1E40AF;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      border: 1px solid #BFDBFE;
+    }
+    .cover h1 {
+      font-size: 32px;
+      color: #0F172A;
+      margin: 0 0 10px 0;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .cover h2 {
+      font-size: 18px;
+      color: #2563EB;
+      font-weight: 600;
+      margin: 0 0 25px 0;
+    }
+    .cover-desc {
+      font-size: 15px;
+      color: #475569;
+      max-width: 540px;
+      margin: 0 auto 50px auto;
+      line-height: 1.6;
+    }
+    .cover-meta {
+      border-top: 1px solid #E2E8F0;
+      padding-top: 25px;
+      display: inline-flex;
+      gap: 30px;
+      text-align: left;
+    }
+    .meta-box {
+      font-size: 12px;
+    }
+    .meta-box strong {
+      display: block;
+      color: #0F172A;
+      font-size: 13px;
+    }
+    .meta-box span {
+      color: #64748B;
+    }
+
+    h2.section-title {
+      font-size: 20px;
+      color: #0F172A;
+      border-bottom: 2px solid #2563EB;
+      padding-bottom: 6px;
+      margin-top: 35px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h3 {
+      font-size: 15px;
+      color: #1E3A8A;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+    p {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    ul, ol {
+      margin-top: 0;
+      margin-bottom: 12px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 13px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .callout-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+    .callout.tip {
+      background: #F0FDF4;
+      border-left: 4px solid #16A34A;
+      color: #166534;
+    }
+    .callout.note {
+      background: #EFF6FF;
+      border-left: 4px solid #2563EB;
+      color: #1E40AF;
+    }
+    .callout.important {
+      background: #FEF2F2;
+      border-left: 4px solid #DC2626;
+      color: #991B1B;
+    }
+
+    /* Cards & Steps */
+    .step-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      page-break-inside: avoid;
+    }
+    .step-header {
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-badge {
+      background: #2563EB;
+      color: #FFFFFF;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Table styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 12.5px;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 10px;
+      border: 1px solid #1E3A8A;
+    }
+    td {
+      padding: 8px 10px;
+      border: 1px solid #E2E8F0;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-agent {
+      background: #E0E7FF;
+      color: #3730A3;
+    }
+    .badge-admin {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .page-break {
+      page-break-after: always;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="cover">
+    <div class="cover-badge">Official User Guide</div>
+    <h1>Collection Diary (CMS)</h1>
+    <h2>Step-by-Step User Manual for Field Agents &amp; Administrators</h2>
+    <p class="cover-desc">
+      A simple, non-technical guide to collecting daily deposits, managing member ledgers, working offline without internet, and generating financial reports with ease.
+    </p>
+
+    <div class="cover-meta">
+      <div class="meta-box">
+        <strong>Application</strong>
+        <span>Collection Management System</span>
+      </div>
+      <div class="meta-box">
+        <strong>Roles Covered</strong>
+        <span>Field Collection Agent &amp; Admin</span>
+      </div>
+      <div class="meta-box">
+        <strong>Target</strong>
+        <span>Mobile App &amp; Cloud Ledger</span>
+      </div>
+      <div class="meta-box">
+        <strong>Version</strong>
+        <span>2026 Edition</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: INTRODUCTION & KEY CONCEPTS -->
+  <div>
+    <h2 class="section-title">1. Introduction &amp; Basic Terms</h2>
+    <p>
+      <strong>Collection Diary</strong> replaces old paper diaries and handwritten registers with a safe mobile application. You never have to worry about losing notebook pages or calculating balances by hand.
+    </p>
+
+    <h3>Key Concepts in Plain English</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 25%;">Term</th>
+          <th style="width: 40%;">What it means</th>
+          <th style="width: 35%;">Why it matters</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Member</strong></td>
+          <td>A customer or account holder saving money with your organization. Every member has a unique Code (e.g., <code>MEM001</code>) and Name.</td>
+          <td>All collections and payouts are tied to a specific member.</td>
+        </tr>
+        <tr>
+          <td><strong>Deposit</strong></td>
+          <td>Money collected from a member and added to their account balance.</td>
+          <td>Increases the member's savings balance immediately.</td>
+        </tr>
+        <tr>
+          <td><strong>Withdrawal (Payout)</strong></td>
+          <td>Money paid out to a member from their accumulated savings (Admin only).</td>
+          <td>Decreases the member's balance. The app blocks payouts if savings are insufficient.</td>
+        </tr>
+        <tr>
+          <td><strong>Current Balance</strong></td>
+          <td>Total available money currently owned by the member: <br><em>(All Deposits + Interest &minus; Withdrawals)</em>.</td>
+          <td>Displayed on member profiles and register exports.</td>
+        </tr>
+        <tr>
+          <td><strong>Offline Mode</strong></td>
+          <td>Collecting money on your phone when there is zero mobile network or Wi-Fi.</td>
+          <td>Your app keeps working uninterrupted in villages or basements.</td>
+        </tr>
+        <tr>
+          <td><strong>Auto-Sync</strong></td>
+          <td>When your phone reconnects to the internet, all saved offline collections upload automatically.</td>
+          <td>You never have to manually re-enter anything once online.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout tip">
+      <div class="callout-icon">💡</div>
+      <div>
+        <strong>Tip:</strong> You log into the app using a single login screen. The app automatically knows whether you are an <strong>Agent</strong> or an <strong>Admin</strong> and shows you the right tools.
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 2: FIELD AGENT GUIDE -->
+  <div>
+    <h2 class="section-title">2. Field Agent Guide (Daily Operations)</h2>
+    <p>
+      As a <strong>Field Agent</strong>, your primary daily job is visiting members, recording their daily collections, and checking their balances.
+    </p>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">1</span>
+        Starting Your Day (Login &amp; Ready)
+      </div>
+      <ol>
+        <li>Open the <strong>Collection Diary (CMS)</strong> app on your smartphone.</li>
+        <li>Enter your <strong>Username</strong> and <strong>Password</strong> provided by your administrator.</li>
+        <li>Tap <strong>Sign In</strong>. Once logged in, the app remembers you on that phone.</li>
+      </ol>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">2</span>
+        Collecting a Daily Deposit
+      </div>
+      <ol>
+        <li>From the bottom menu, tap <strong>Deposit</strong>.</li>
+        <li>In the <strong>Member Search</strong> box, type the member's code, full name, or phone number.</li>
+        <li>Tap on the member’s name from the list. You will see their <strong>Current Balance</strong> immediately on screen.</li>
+        <li>Enter the <strong>Deposit Amount (₹)</strong> collected (e.g. <code>200</code>).</li>
+        <li>(Optional) Add a quick note in the description (e.g. <em>"Collected at shop"</em>).</li>
+        <li>Tap <strong>Save Deposit</strong>. The screen will confirm the success and update the member's balance instantly!</li>
+      </ol>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">3</span>
+        Made a Typo? Editing Today's Deposit
+      </div>
+      <p>
+        If you accidentally typed ₹500 instead of ₹50, don't worry! Agents can correct their own mistakes on the same day:
+      </p>
+      <ol>
+        <li>At the bottom of the <strong>Deposit Screen</strong>, look at the <em>"Today's Collection Register"</em> list.</li>
+        <li>Find the deposit entry with the mistake and tap <strong>✏️ Edit</strong>.</li>
+        <li>Type the correct amount and tap <strong>Update Deposit</strong>.</li>
+        <li>The member's balance is automatically corrected across the entire app.</li>
+      </ol>
+      <div class="callout note">
+        <div class="callout-icon">ℹ️</div>
+        <div><strong>Note:</strong> Agents can only edit deposits created <em>today</em>. Past days' deposits can only be corrected by an Administrator.</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">4</span>
+        Working Without Internet (Offline Mode)
+      </div>
+      <ul>
+        <li>When you enter a rural area or basement with no signal, the app shows an <strong>OFFLINE</strong> banner.</li>
+        <li><strong>Continue collecting normally!</strong> The app saves every deposit safely directly inside your phone's memory.</li>
+        <li>As soon as your phone catches Wi-Fi or mobile data, the app <strong>automatically syncs</strong> all collected deposits to the main server.</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">5</span>
+        Checking Your End-of-Day Total
+      </div>
+      <p>
+        Before heading home, open the <strong>Dashboard</strong> screen. It will show your exact total cash collected today and the count of members visited so you can easily tally your cash in hand.
+      </p>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 3: ADMINISTRATOR GUIDE -->
+  <div>
+    <h2 class="section-title">3. Administrator Guide (Management &amp; Controls)</h2>
+    <p>
+      Administrators have full operational control over members, withdrawals, reports, staff logins, and past corrections.
+    </p>
+
+    <h3>1. Managing Members (Adding &amp; Updating)</h3>
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">A</span> Adding a New Member
+      </div>
+      <ol>
+        <li>Go to the <strong>Members Directory</strong> screen.</li>
+        <li>Tap the <strong>+ Add Member</strong> button at the top right.</li>
+        <li>Fill in the <strong>Member Code</strong> (e.g. <code>MEM005</code>), <strong>Full Name</strong>, <strong>Phone Number</strong>, and <strong>Address</strong>.</li>
+        <li>Tap <strong>Create Member</strong>. The member is immediately ready to receive deposits.</li>
+      </ol>
+    </div>
+
+    <h3>2. Processing Member Withdrawals (Payouts)</h3>
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">B</span> Paying Out Savings to a Member
+      </div>
+      <ol>
+        <li>Open the <strong>Withdrawal</strong> screen from the menu.</li>
+        <li>Search for the member. The app displays their <strong>Available Balance</strong>.</li>
+        <li>Enter the requested payout amount.</li>
+        <li><em>Safety Check:</em> If the member only has ₹1,000 and you request ₹1,500, the app will refuse with an <em>"Insufficient Funds"</em> warning.</li>
+        <li>Enter a reason or description and tap <strong>Process Withdrawal</strong>.</li>
+      </ol>
+    </div>
+
+    <h3>3. Correcting Past Deposits (Direct Edit with Reason)</h3>
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">C</span> Correcting Past Entries
+      </div>
+      <p>
+        Unlike agents who can only edit today's entries, an Admin can correct any past deposit from the active 12-month period:
+      </p>
+      <ol>
+        <li>Open the <strong>History &amp; Filter</strong> screen.</li>
+        <li>Select the month or member to find the transaction.</li>
+        <li>Tap <strong>✏️ Edit Past Deposit</strong>.</li>
+        <li>Enter the corrected amount and enter a <strong>Reason for Correction</strong> (e.g. <em>"Typo corrected by Admin per passbook verification"</em>).</li>
+        <li>Tap <strong>Save Changes</strong>. The member's balance and totals adjust automatically, and a clear badge <code>✏️ Corrected: [Reason]</code> is saved for full transparency.</li>
+      </ol>
+    </div>
+
+    <h3>4. Monthly Register &amp; Excel Reports</h3>
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-badge">D</span> Viewing &amp; Exporting the Monthly Sheet
+      </div>
+      <ol>
+        <li>Go to <strong>Monthly Register</strong>.</li>
+        <li>Select the desired month (e.g. <code>2026-11</code>). The screen builds a complete table with all members and columns for Day 1 through Day 31.</li>
+        <li>Tap <strong>📊 Export Excel</strong>. The app generates an Excel sheet with:
+          <ul>
+            <li>Daily collection amounts across each day.</li>
+            <li><strong>Monthly Total (₹)</strong> — Total savings collected this month.</li>
+            <li><strong>Total Avail Balance (₹)</strong> — Overall wallet balance of the member.</li>
+            <li><strong>Comment</strong> — A blank column ready for your handwritten or typed notes.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 4: FREQUENT QUESTIONS & BEST PRACTICES -->
+  <div>
+    <h2 class="section-title">4. Common Questions &amp; Best Practices</h2>
+
+    <h3>Frequently Asked Questions</h3>
+
+    <div class="step-card">
+      <strong>Q: Why did the Register show ₹550 for a member, but the Members screen showed ₹500?</strong>
+      <p style="margin-top: 4px; color: #475569;">
+        <strong>Answer:</strong> The Monthly Register sums only <em>deposits</em> (money put in, e.g. ₹200 + ₹350 = ₹550). The Members screen shows the member’s <em>net wallet balance</em> after subtracting any withdrawals (e.g. ₹550 deposits &minus; ₹50 withdrawal = ₹500 net balance). Both numbers are correct and mean different things!
+      </p>
+    </div>
+
+    <div class="step-card">
+      <strong>Q: Do I need to manually balance or reconcile the numbers?</strong>
+      <p style="margin-top: 4px; color: #475569;">
+        <strong>Answer:</strong> No! The application has <strong>automatic self-healing</strong> built in. Every time you open the Monthly Register online, the system double-checks all member balances against the transaction history and automatically corrects any discrepancy in the background.
+      </p>
+    </div>
+
+    <div class="step-card">
+      <strong>Q: Can an Agent accidentally delete member records or see withdrawals?</strong>
+      <p style="margin-top: 4px; color: #475569;">
+        <strong>Answer:</strong> No. Agents only have permission to collect deposits and check member names. Member creation, withdrawals, past-date edits, interest, backups, and user management are strictly locked to Admins.
+      </p>
+    </div>
+
+    <div class="step-card">
+      <strong>Q: How do I export statements for taxes or member verification?</strong>
+      <p style="margin-top: 4px; color: #475569;">
+        <strong>Answer:</strong> In the <strong>Universal History &amp; Filter</strong> screen, pick any start and end month, filter by member or type, and tap <strong>📄 CSV</strong>, <strong>📊 Excel</strong>, or <strong>📑 PDF</strong>. You can print the PDF directly or share it via WhatsApp or Email.
+      </p>
+    </div>
+
+    <h2 class="section-title">5. Quick Reference Comparison</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th style="text-align: center;">Field Agent</th>
+          <th style="text-align: center;">Administrator</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Record Today's Collection</td>
+          <td style="text-align: center;">✅ Yes</td>
+          <td style="text-align: center;">✅ Yes</td>
+        </tr>
+        <tr>
+          <td>Edit Today's Deposit</td>
+          <td style="text-align: center;">✅ Yes (own entries)</td>
+          <td style="text-align: center;">✅ Yes</td>
+        </tr>
+        <tr>
+          <td>Edit Past Dates' Deposits</td>
+          <td style="text-align: center;">❌ Blocked</td>
+          <td style="text-align: center;">✅ Yes (with reason)</td>
+        </tr>
+        <tr>
+          <td>Add or Edit Member Profiles</td>
+          <td style="text-align: center;">❌ Blocked</td>
+          <td style="text-align: center;">✅ Yes</td>
+        </tr>
+        <tr>
+          <td>Member Withdrawals (Payouts)</td>
+          <td style="text-align: center;">❌ Blocked</td>
+          <td style="text-align: center;">✅ Yes</td>
+        </tr>
+        <tr>
+          <td>Credit Interest</td>
+          <td style="text-align: center;">❌ Blocked</td>
+          <td style="text-align: center;">✅ Yes</td>
+        </tr>
+        <tr>
+          <td>Export Excel, CSV &amp; PDF Reports</td>
+          <td style="text-align: center;">❌ Blocked</td>
+          <td style="text-align: center;">✅ Yes</td>
+        </tr>
+        <tr>
+          <td>Add / Manage Staff Logins</td>
+          <td style="text-align: center;">❌ Blocked</td>
+          <td style="text-align: center;">✅ Yes</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout tip" style="margin-top: 25px;">
+      <div class="callout-icon">📞</div>
+      <div>
+        <strong>Support &amp; Assistance:</strong> If you ever encounter login issues or have questions regarding your daily balance tally, please contact your designated System Administrator.
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": {
+    "dev:backend": "npm --prefix cms-backend run dev",
+    "build:backend": "npm --prefix cms-backend run build",
+    "start:app": "npm --prefix collection-management-system start"
+  }
+}
