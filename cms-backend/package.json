@@ -2,10 +2,10 @@
   "name": "cms-backend",
   "version": "1.0.0",
   "description": "Backend API for Collection Management System",
-  "main": "dist/src/index.js",
+  "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
-    "start": "node dist/src/index.js",
+    "start": "node dist/index.js",
     "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
     "reset-balances": "node scripts/resetBalances.js",
     "test:e2e": "npm run build && node e2eTest.js",
