@@ -15,7 +15,8 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#1E3A8A"
-      }
+      },
+      "package": "com.codeplay009.cms"
     }
   }
 }
